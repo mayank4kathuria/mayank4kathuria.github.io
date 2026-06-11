@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlapping Process Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f5f1e5;
+            --text-color: #1a1a1a;
+            --accent-color: #555;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1300px; /* Slightly wider to accommodate overlap */
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 100px;
+            text-align: left;
+        }
+
+        .process-label {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            max-width: 900px;
+            line-height: 1.2;
+        }
+
+        /* --- STACKED GRID LOGIC --- */
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0; /* Gap is handled by negative margins */
+            margin-bottom: 100px;
+            padding: 20px;
+        }
+
+        .step-card {
+            position: relative;
+            flex: 0 0 28%; /* Each card takes up roughly 28% of the width */
+            background: #f5f1e5;
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: -4px 0 12px 8px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin-right: -6%; /* This creates the overlap effect */
+            z-index: 1;
+        }
+
+        /* Ensure the last card doesn't have a negative margin pushing it off screen */
+        .step-card:last-child {
+            margin-right: 0;
+        }
+
+        /* Hover State: Bring to front and lift */
+        .step-card:hover {
+            z-index: 10 !important; /* Brings card to the very top of the stack */
+            transform: translateY(-20px) scale(1.02); /* Lifts and slightly enlarges */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #ccc;
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: #444;
+            margin-bottom: 20px;
+            min-height: 80px; /* Keeps text blocks somewhat aligned */
+        }
+
+        .learn-more {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .learn-more:hover {
+            text-decoration: underline;
+
+        }
+
+        .learn-more::after {
+            content: " ↗";
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .step-card {
+                flex: 0 0 45%;
+                margin-right: -10%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .step-card {
+                flex: 0 0 100%;
+                margin-right: 0;
+                margin-bottom: 40px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="process-label">(Process)</span>
+        <h1>Our work follows a clear, structured process, allowing creativity to sit alongside commercial and technical rigour. We focus on bringing across the right message.</h1>
+    </header>
+
+    <section class="steps-container">
+        <!-- Step 01 -->
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Pre-construction</h3>
+            <p>We clarify objectives, constraints, and commercial drivers, establishing a brief that aligns with operational reality.</p>
+            <a href="#" class="learn-more">Learn more</a>
+            <div class="image-container">
+                <img src="./img/image1.png" alt="Pre-construction">
+            </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Concept Design</h3>
+            <p>We translate the brief into a clear spatial concept, testing ideas against brand, experience, and feasibility.</p>
+            <a href="#" class="learn-more">Learn more</a>
+            <div class="image-container">
+                <img src="./img/image2.png" alt="Concept Design">
+            </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Schematic Design</h3>
+            <p>We refine the concept into coordinated layouts and systems, resolving key decisions before we start cost capture.</p>
+            <a href="#" class="learn-more">Learn more</a>
+            <div class="image-container">
+                <img src="./img/image3.png" alt="Schematic Design">
+            </div>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>Detail Design</h3>
+            <p>We develop the design into coordinated, buildable detail, resolving technical means and systems before construction begins.</p>
+            <a href="#" class="learn-more">Learn more</a>
+            <div class="image-container">
+                <img src="./img/image4.png" alt="Detail Design">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Join 500,000+ parents, directors, teachers, and families already on Playground</p>
+    </footer>
+</div>
+
+</body>
+</html>
